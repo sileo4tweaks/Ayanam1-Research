@@ -1,4 +1,4 @@
-# SPTM / TXM — build-chain summary, iOS 27.0 → 27.2.1 (iPhone14,7 / A15, t8110)
+# SPTM / TXM — build-chain summary, iOS 27.0 → 27.3 (iPhone14,7 / A15, t8110)
 
 Version range in the archive (ordered by build, using `LC_SOURCE_VERSION` and the Image4 build strings — **not** by the alphabetical order of the directory names):
 
@@ -8,17 +8,20 @@ Version range in the archive (ordered by build, using `LC_SOURCE_VERSION` and th
 | 2 | `24A5370h` | iOS 27.0 beta 2 | 819.0.0.502.1 | 217.0.0.0.0 | AppleImage4_txm-374~1515 (Thu Jun 11 23:44:59 PDT 2026) |
 | 3 | `24A5380h` | iOS 27.0 beta 3 | 820.0.8.0.0 | 217.0.0.0.0 | AppleImage4_txm-374~2547 (Fri Jun 26 21:01:06 PDT 2026) |
 | 4 | `24A5390f` | iOS 27.0 beta 4 | 820.0.16.0.0 | 217.0.1.0.0 | AppleImage4_txm-374~3979 (Fri Jul 10 21:20:27 PDT 2026) |
-| 5 | `24A5424a` | iOS 27.0 beta 5 | 820.0.22.0.0 | 217.0.2.0.0 | AppleImage4_txm-374~7051 (Mon Aug 10 00:23:45 PDT 2026) |
+| 5 | `24A5424a` | iOS 27.0 beta 7 | 820.0.22.0.0 | 217.0.2.0.0 | AppleImage4_txm-374~7051 (Mon Aug 10 00:23:45 PDT 2026) |
 | 6 | `24A437` | iOS 27.0 (release) | 820.0.22.0.0 | 217.0.2.0.0 | AppleImage4_txm-374~7022 (Sat Aug  8 13:15:17 PDT 2026) |
-| 7 | `24B5099f` | iOS 27.1 beta 1 | 820.40.23.0.0 | 217.0.2.0.0 | AppleImage4_txm-374~8481 (Sat Sep 26 02:44:04 PDT 2026) |
-| 8 | `24B115` | iOS 27.1 (release) | 820.40.24.0.0 | 217.0.2.0.0 | AppleImage4_txm-374~8637 (Sat Oct  3 14:41:54 PDT 2026) |
-| 9 | `24B119` | iOS 27.1.1 (release) | 820.40.24.0.0 | 217.0.2.0.0 | AppleImage4_txm-374~8637 (Sat Oct  3 14:41:54 PDT 2026) |
-| 10 | `24B156` | iOS 27.1.2 (release) | 820.40.24.0.0 | 217.0.2.0.0 | AppleImage4_txm-374~8637 (Sat Oct  3 14:41:54 PDT 2026) |
-| 11 | `24C5037i` | iOS 27.2 beta 1 | 820.60.12.0.0 | 217.60.2.0.0 | AppleImage4_txm-374~9016 (Thu Oct 22 22:26:58 PDT 2026) |
-| 12 | `24C5049d` | iOS 27.2 beta 2 | 820.60.12.0.0 | 217.60.3.0.0 | AppleImage4_txm-374~9340 (Tue Nov 10 00:10:33 PST 2026) |
-| 13 | `24C5058a` | iOS 27.2 beta 3/RC | 820.60.12.0.0 | 217.60.3.0.0 | AppleImage4_txm-374~9422 (Tue Nov 17 18:11:47 PST 2026) |
-| 14 | `24C65` | iOS 27.2 (release) | 820.60.12.0.0 | 217.60.3.0.0 | AppleImage4_txm-374~9389 (Sat Nov 14 15:58:09 PST 2026) |
-| 15 | `24C69` | iOS 27.2.1 (release) | 820.60.12.0.0 | 217.60.3.0.0 | AppleImage4_txm-374~9389 (Sat Nov 14 15:58:09 PST 2026) |
+| 7 | `24B5099f` | iOS 27.2 beta 3 | 820.40.23.0.0 | 217.0.2.0.0 | AppleImage4_txm-374~8481 (Sat Sep 26 02:44:04 PDT 2026) |
+| 8 | `24B115` | iOS 27.2 (RC) | 820.40.24.0.0 | 217.0.2.0.0 | AppleImage4_txm-374~8637 (Sat Oct  3 14:41:54 PDT 2026) |
+| 9 | `24B119` | iOS 27.2 (release) | 820.40.24.0.0 | 217.0.2.0.0 | AppleImage4_txm-374~8637 (Sat Oct  3 14:41:54 PDT 2026) |
+| 10 | `24B156` | iOS 27.2.1 (release) | 820.40.24.0.0 | 217.0.2.0.0 | AppleImage4_txm-374~8637 (Sat Oct  3 14:41:54 PDT 2026) |
+| 11 | `24C5037i` | iOS 27.3 beta 1 | 820.60.12.0.0 | 217.60.2.0.0 | AppleImage4_txm-374~9016 (Thu Oct 22 22:26:58 PDT 2026) |
+| 12 | `24C5049d` | iOS 27.3 beta 2 | 820.60.12.0.0 | 217.60.3.0.0 | AppleImage4_txm-374~9340 (Tue Nov 10 00:10:33 PST 2026) |
+| 13 | `24C5058a` | iOS 27.3 beta 3 | 820.60.12.0.0 | 217.60.3.0.0 | AppleImage4_txm-374~9422 (Tue Nov 17 18:11:47 PST 2026) |
+| 14 | `24C65` | iOS 27.3 (RC) | 820.60.12.0.0 | 217.60.3.0.0 | AppleImage4_txm-374~9389 (Sat Nov 14 15:58:09 PST 2026) |
+| 15 | `24C69` | iOS 27.3 (release) | 820.60.12.0.0 | 217.60.3.0.0 | AppleImage4_txm-374~9389 (Sat Nov 14 15:58:09 PST 2026) |
+
+Note: iOS 27.1 is not in this table on purpose — Apple shipped 27.1 only to iPhone Duo and jumped straight from 27.0 to 27.2 for every other device (including the iPhone14,7 this firmware is for), so there's no 27.1 build of this binary to include.
+
 
 ## Byte-for-byte identical builds
 

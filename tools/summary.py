@@ -18,7 +18,7 @@ def extract_image4_version(snap):
 
 def main():
     lines = []
-    lines.append("# SPTM / TXM — build-chain summary, iOS 27.0 → 27.2.1 (iPhone14,7 / A15, t8110)\n")
+    lines.append("# SPTM / TXM — build-chain summary, iOS 27.0 → 27.3 (iPhone14,7 / A15, t8110)\n")
     lines.append("Version range in the archive (ordered by build, using `LC_SOURCE_VERSION` "
                   "and the Image4 build strings — **not** by the alphabetical order of the "
                   "directory names):\n")
@@ -31,6 +31,11 @@ def main():
         img4s = f"{img4['component']}-{img4['build']}~{img4['sub']} ({img4['build_date']})" if img4 else "—"
         lines.append(f"| {i} | `{v}` | {IOS_LABEL.get(v,'')} | "
                       f"{sp['source_version']} | {tx['source_version']} | {img4s} |")
+
+    lines.append("\nNote: iOS 27.1 is not in this table on purpose — Apple shipped 27.1 only "
+                  "to iPhone Duo and jumped straight from 27.0 to 27.2 for every other device "
+                  "(including the iPhone14,7 this firmware is for), so there's no 27.1 build of "
+                  "this binary to include.\n")
 
     lines.append("\n## Byte-for-byte identical builds\n")
     lines.append("Despite 15 distinct build numbers, SPTM and TXM actually change at only "

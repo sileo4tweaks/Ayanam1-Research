@@ -532,7 +532,7 @@
 
 ---
 
-### `24A5390f` (iOS 27.0 beta 4)  →  `24A5424a` (iOS 27.0 beta 5)
+### `24A5390f` (iOS 27.0 beta 4)  →  `24A5424a` (iOS 27.0 beta 7)
 
 - Source version: `820.0.16.0.0` → `820.0.22.0.0`
 - File size: 1196064 → 1196064 bytes (+0)
@@ -739,7 +739,7 @@
 
 ---
 
-### `24A5424a` (iOS 27.0 beta 5)  →  `24A437` (iOS 27.0 (release))
+### `24A5424a` (iOS 27.0 beta 7)  →  `24A437` (iOS 27.0 (release))
 
 - Source version: `820.0.22.0.0` → `820.0.22.0.0`
 - File size: 1196064 → 1196064 bytes (+0)
@@ -782,7 +782,7 @@
 
 ---
 
-### `24A437` (iOS 27.0 (release))  →  `24B5099f` (iOS 27.1 beta 1)
+### `24A437` (iOS 27.0 (release))  →  `24B5099f` (iOS 27.2 beta 3)
 
 - Source version: `820.0.22.0.0` → `820.40.23.0.0`
 - File size: 1196064 → 1212448 bytes (+16384)
@@ -900,7 +900,7 @@
 
 ---
 
-### `24B5099f` (iOS 27.1 beta 1)  →  `24B115` (iOS 27.1 (release))
+### `24B5099f` (iOS 27.2 beta 3)  →  `24B115` (iOS 27.2 (RC))
 
 - Source version: `820.40.23.0.0` → `820.40.24.0.0`
 - File size: 1212448 → 1212448 bytes (+0)
@@ -971,7 +971,7 @@
 
 ---
 
-### `24B156` (iOS 27.1.2 (release))  →  `24C5037i` (iOS 27.2 beta 1)
+### `24B156` (iOS 27.2.1 (release))  →  `24C5037i` (iOS 27.3 beta 1)
 
 - Source version: `820.40.24.0.0` → `820.60.12.0.0`
 - File size: 1212448 → 1212448 bytes (+0)

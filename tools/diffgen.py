@@ -13,12 +13,12 @@ ORDER = ["24A5355q", "24A5370h", "24A5380h", "24A5390f", "24A5424a", "24A437",
 IOS_LABEL = {
     "24A5355q": "iOS 27.0 beta 1", "24A5370h": "iOS 27.0 beta 2",
     "24A5380h": "iOS 27.0 beta 3", "24A5390f": "iOS 27.0 beta 4",
-    "24A5424a": "iOS 27.0 beta 5", "24A437": "iOS 27.0 (release)",
-    "24B5099f": "iOS 27.1 beta 1", "24B115": "iOS 27.1 (release)",
-    "24B119": "iOS 27.1.1 (release)", "24B156": "iOS 27.1.2 (release)",
-    "24C5037i": "iOS 27.2 beta 1", "24C5049d": "iOS 27.2 beta 2",
-    "24C5058a": "iOS 27.2 beta 3/RC", "24C65": "iOS 27.2 (release)",
-    "24C69": "iOS 27.2.1 (release)",
+    "24A5424a": "iOS 27.0 beta 7", "24A437": "iOS 27.0 (release)",
+    "24B5099f": "iOS 27.2 beta 3", "24B115": "iOS 27.2 (RC)",
+    "24B119": "iOS 27.2 (release)", "24B156": "iOS 27.2.1 (release)",
+    "24C5037i": "iOS 27.3 beta 1", "24C5049d": "iOS 27.3 beta 2",
+    "24C5058a": "iOS 27.3 beta 3", "24C65": "iOS 27.3 (RC)",
+    "24C69": "iOS 27.3 (release)",
 }
 
 
