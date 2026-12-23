@@ -1,8 +1,8 @@
-# SPTM / TXM — сводка по цепочке сборок iOS 27.0 → 27.2.1 (iPhone14,7 / A15, t8110)
+# SPTM / TXM — build-chain summary, iOS 27.0 → 27.2.1 (iPhone14,7 / A15, t8110)
 
-Диапазон версий в архиве (в порядке сборки, по `LC_SOURCE_VERSION` и build-строкам Image4, а НЕ по алфавиту каталогов):
+Version range in the archive (ordered by build, using `LC_SOURCE_VERSION` and the Image4 build strings — **not** by the alphabetical order of the directory names):
 
-| # | Build | Канал | SPTM source_version | TXM source_version | TXM Image4 module build |
+| # | Build | Channel | SPTM source_version | TXM source_version | TXM Image4 module build |
 |---|---|---|---|---|---|
 | 1 | `24A5355q` | iOS 27.0 beta 1 | 800.0.0.502.1 | 215.0.0.0.0 | AppleImage4_txm-372~203 (Thu May 21 05:12:50 PDT 2026) |
 | 2 | `24A5370h` | iOS 27.0 beta 2 | 819.0.0.502.1 | 217.0.0.0.0 | AppleImage4_txm-374~1515 (Thu Jun 11 23:44:59 PDT 2026) |
@@ -20,21 +20,21 @@
 | 14 | `24C65` | iOS 27.2 (release) | 820.60.12.0.0 | 217.60.3.0.0 | AppleImage4_txm-374~9389 (Sat Nov 14 15:58:09 PST 2026) |
 | 15 | `24C69` | iOS 27.2.1 (release) | 820.60.12.0.0 | 217.60.3.0.0 | AppleImage4_txm-374~9389 (Sat Nov 14 15:58:09 PST 2026) |
 
-## Байт-в-байт идентичные сборки
+## Byte-for-byte identical builds
 
-Несмотря на 15 разных build-номеров, SPTM и TXM реально меняются только в 11 местах цепочки — остальные 4 шага это **побитово идентичные** файлы (просто пересборка остальной ОС, монитор не трогали):
+Despite 15 distinct build numbers, SPTM and TXM actually change at only 11 points in the chain — the remaining 4 steps are **bit-for-bit identical** files (the rest of the OS was rebuilt, the monitor itself was not touched):
 
-- `24B5099f` → `24B115`: TXM не изменился (SPTM изменился)
-- `24B115` → `24B119`: и SPTM, и TXM не изменились
-- `24B119` → `24B156`: и SPTM, и TXM не изменились
-- `24C5037i` → `24C5049d`: SPTM не изменился (TXM изменился)
-- `24C5049d` → `24C5058a`: и SPTM, и TXM не изменились
-- `24C5058a` → `24C65`: и SPTM, и TXM не изменились
-- `24C65` → `24C69`: и SPTM, и TXM не изменились
+- `24B5099f` → `24B115`: TXM unchanged (SPTM changed)
+- `24B115` → `24B119`: both SPTM and TXM unchanged
+- `24B119` → `24B156`: both SPTM and TXM unchanged
+- `24C5037i` → `24C5049d`: SPTM unchanged (TXM changed)
+- `24C5049d` → `24C5058a`: both SPTM and TXM unchanged
+- `24C5058a` → `24C65`: both SPTM and TXM unchanged
+- `24C65` → `24C69`: both SPTM and TXM unchanged
 
-## Сводка изменений по шагам — SPTM (t8110 / A15)
+## Per-step change summary — SPTM (t8110 / A15)
 
-| Шаг | Блоков кода (эвристика) | Без изменений | Удалено/изменено | Добавлено/изменено | Новых assert-строк | Новых идентификаторов |
+| Step | Code blocks (heuristic) | Unchanged | Removed/changed | Added/changed | New assert strings | New identifiers |
 |---|---|---|---|---|---|---|
 | `24A5355q`→`24A5370h` | 509 | 265 | 245 | 244 | 0 | 1 |
 | `24A5370h`→`24A5380h` | 511 | 483 | 26 | 28 | 0 | 0 |
@@ -51,9 +51,9 @@
 | `24C5058a`→`24C65` | 534 | 534 | 0 | 0 | 0 | 0 |
 | `24C65`→`24C69` | 534 | 534 | 0 | 0 | 0 | 0 |
 
-## Сводка изменений по шагам — TXM (iphoneos)
+## Per-step change summary — TXM (iphoneos)
 
-| Шаг | Блоков кода (эвристика) | Без изменений | Удалено/изменено | Добавлено/изменено | Новых assert-строк | Новых идентификаторов |
+| Step | Code blocks (heuristic) | Unchanged | Removed/changed | Added/changed | New assert strings | New identifiers |
 |---|---|---|---|---|---|---|
 | `24A5355q`→`24A5370h` | 1513 | 1325 | 186 | 188 | 0 | 0 |
 | `24A5370h`→`24A5380h` | 1514 | 1477 | 36 | 37 | 0 | 0 |
@@ -70,11 +70,11 @@
 | `24C5058a`→`24C65` | 1521 | 1521 | 0 | 0 | 0 | 0 |
 | `24C65`→`24C69` | 1521 | 1521 | 0 | 0 | 0 | 0 |
 
-## Словарь восстановленных идентификаторов SPTM (вся цепочка)
+## Recovered identifier dictionary — SPTM (whole chain)
 
-Всего уникальных идентификаторов за всю цепочку: 1305.
+Total unique identifiers across the whole chain: 1305.
 
-| Идентификатор | Впервые | Последний раз |
+| Identifier | First seen | Last seen |
 |---|---|---|
 | `AVAILABLE` | `24A5355q` | `24C69` |
 | `BootArgs` | `24A5355q` | `24C69` |
@@ -1382,11 +1382,11 @@
 | `xnu_tag_storage_retype_in` | `24A5355q` | `24C69` |
 | `xnu_tag_storage_retype_out` | `24A5355q` | `24C69` |
 
-## Словарь восстановленных идентификаторов TXM (вся цепочка)
+## Recovered identifier dictionary — TXM (whole chain)
 
-Всего уникальных идентификаторов за всю цепочку: 113.
+Total unique identifiers across the whole chain: 113.
 
-| Идентификатор | Впервые | Последний раз |
+| Identifier | First seen | Last seen |
 |---|---|---|
 | `AppAudience` | `24A5355q` | `24C69` |
 | `AppleInternalProfile` | `24A5355q` | `24C69` |

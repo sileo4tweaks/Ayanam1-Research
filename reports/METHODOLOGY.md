@@ -1,156 +1,163 @@
-# Диффинг SPTM / TXM (iPhone14,7, t8110) — методология и как читать отчёты
+# Diffing SPTM / TXM (iPhone14,7, t8110) — methodology and how to read the reports
 
-## Что это за файлы
+## What these files are
 
-Архив содержал 15 сборок (каталоги вида `24A5355q`, `24B115`, ...), в каждой —
-два бинарника:
+The archive contained 15 builds (directories such as `24A5355q`, `24B115`,
+...), each with two binaries:
 
-- `sptm.t8110.release` — **Secure Page Table Monitor**: монитор таблиц страниц,
-  самый привилегированный компонент (работает на EL... выше ядра XNU),
-  контролирует физическую память и права доступа к страницам.
-- `txm.iphoneos.release` — **Trusted Execution Monitor**: монитор, отвечающий
-  за проверку подписей кода (Image4/entitlements) и защищённое исполнение.
+- `sptm.t8110.release` — **Secure Page Table Monitor**: the page-table
+  monitor, the most privileged component (runs more privileged than the XNU
+  kernel), controlling physical memory and page access rights.
+- `txm.iphoneos.release` — **Trusted Execution Monitor**: the monitor
+  responsible for code-signature verification (Image4/entitlements) and
+  trusted execution.
 
-Оба — Mach-O arm64e, **release-сборки без таблицы символов** (в SYMTAB
-единственный символ — `__start`). Поэтому "имена функций" не читаются
-напрямую, а **восстанавливаются** из косвенных данных — см. ниже.
+Both are Mach-O arm64e, **release builds with no symbol table** (the SYMTAB
+has exactly one symbol, `__start`). So "function names" can't be read
+directly — they are **recovered** from indirect evidence; see below.
 
-Файлы отчёта:
+Report files:
 
-- **`00_SUMMARY.md`** — сводная таблица по всей цепочке: порядок сборок,
-  встроенные версии, какие шаги вообще что-то меняют, количественная сводка
-  по каждому шагу, и алфавитный словарь всех восстановленных идентификаторов.
-  **Начните отсюда.**
-- **`sptm_chain_diff.md`** — подробный, шаг-за-шагом дифф SPTM по всей цепочке
-  (11 содержательных шагов + 4 отмечены как "identical binary").
-- **`txm_chain_diff.md`** — то же самое для TXM.
+- **`00_SUMMARY.md`** — a chain-wide summary table: build order, embedded
+  versions, which steps actually change anything, a quantitative summary per
+  step, and an alphabetical dictionary of every recovered identifier.
+  **Start here.**
+- **`sptm_chain_diff.md`** — a detailed, step-by-step diff of SPTM across the
+  whole chain (11 substantive steps + 4 flagged as "identical binary").
+- **`txm_chain_diff.md`** — the same for TXM.
 
-## Порядок цепочки (важно!)
+## Chain order (important!)
 
-Папки в архиве лежат не в хронологическом порядке. Я восстановил порядок по
-двум независимым и достоверным источникам, встроенным в сами бинарники:
+The archive's folders are not in chronological order. I reconstructed the
+order from two independent, trustworthy sources embedded in the binaries
+themselves:
 
-1. **`LC_SOURCE_VERSION`** (XBS source version, формат `W.X.Y.Z.V`) — для SPTM
-   монотонно растёт по всей цепочке.
-2. Для TXM — встроенная строка
-   `Code Signing Monitor Image4 Module Version 7.0.0: <дата сборки>; root:AppleImage4_txm-<build>~<sub>`
-   — буквально содержит **дату компиляции** подкомпонента Image4, что даёт
-   однозначную хронологию.
+1. **`LC_SOURCE_VERSION`** (the XBS source version, format `W.X.Y.Z.V`) —
+   for SPTM this increases monotonically across the chain.
+2. For TXM — the embedded string
+   `Code Signing Monitor Image4 Module Version 7.0.0: <build date>; root:AppleImage4_txm-<build>~<sub>`
+   — which literally contains the **compile date** of the Image4
+   sub-component, giving an unambiguous chronology.
 
-Соответствие build-номеров версиям iOS (`iOS 27.0 beta 1` и т.д. в таблицах) —
-это **моя реконструкция** по общепринятой схеме нумерации Apple
-(`24A…`→27.0, `24B…`→27.1, `24C…`→27.2; `5xxx`-номер с буквой на конце —
-бета/seed, номер без `5` — релиз), а не значение, прочитанное из самого
-бинарника напрямую (внутри SPTM/TXM нет строки вида "iOS 27.1"). Относитесь к
-подписям канала как к вероятной, но не 100%-гарантированной метке.
+The mapping from build numbers to iOS versions (`iOS 27.0 beta 1` etc. in the
+tables) is **my own reconstruction**, based on Apple's usual numbering scheme
+(`24A…`→27.0, `24B…`→27.1, `24C…`→27.2; a `5xxx`-style number with a trailing
+letter is a beta/seed build, a number without the leading `5` is a release),
+not a value read directly out of the binary itself (there is no literal
+string like "iOS 27.1" inside SPTM/TXM). Treat the channel labels as likely
+but not 100% guaranteed.
 
-**Обнаружен важный факт**: из 14 шагов цепочки **4 шага дают побитово
-идентичный файл** (SHA-256 полностью совпадает) — то есть монитор в этих
-промежуточных сборках ОС вообще не пересобирался:
+**Important finding**: of the 14 steps in the chain, **4 steps produce a
+byte-for-byte identical file** (SHA-256 fully matches) — meaning the monitor
+was not rebuilt at all in these intermediate OS builds:
 
-- `24B115 → 24B119` (SPTM и TXM)
-- `24B119 → 24B156` (SPTM и TXM)
-- `24C5049d → 24C5058a` (SPTM и TXM)
-- `24C5058a → 24C65` (SPTM и TXM)
-- `24C65 → 24C69` (SPTM и TXM)
-- плюс по отдельности: `24B5099f → 24B115` (TXM не менялся, SPTM менялся),
-  `24C5037i → 24C5049d` (SPTM не менялся, TXM менялся)
+- `24B115 → 24B119` (SPTM and TXM)
+- `24B119 → 24B156` (SPTM and TXM)
+- `24C5049d → 24C5058a` (SPTM and TXM)
+- `24C5058a → 24C65` (SPTM and TXM)
+- `24C65 → 24C69` (SPTM and TXM)
+- plus individually: `24B5099f → 24B115` (TXM unchanged, SPTM changed),
+  `24C5037i → 24C5049d` (SPTM unchanged, TXM changed)
 
-Подробности — в `00_SUMMARY.md`.
+Details are in `00_SUMMARY.md`.
 
-## Как восстановлены "имена функций"
+## How "function names" were recovered
 
-Без символов единственный легитимный источник настоящих имён функций —
-строки, которые компилятор сам встраивает для макросов `assert()`/`require()`/
-панику с `__FUNCTION__`/`__func__`. Типичный паттерн в этом коде:
+Without symbols, the only legitimate source of real function names is the
+strings the compiler itself embeds for `assert()`/`require()`/panic macros
+using `__FUNCTION__`/`__func__`. A typical pattern in this code is:
 
 ```
-"%s: assert '<условие>' failed."
+"%s: assert '<condition>' failed."
 ```
 
-где `%s` в рантайме подставляется строкой с именем вызывающей функции — и эта
-строка лежит в бинарнике как отдельный литерал, обычно по соседству с текстом
-самого assert'а (компилятор кладёт литералы одного translation unit подряд).
-Поэтому такие идентификаторы — это **не угаданные**, а буквально то имя,
-которое было в исходном Си-коде Apple.
+where `%s` is filled in at runtime with the name of the calling function —
+and that name is stored in the binary as its own literal, usually right next
+to the text of the assert itself (the compiler lays out literals from one
+translation unit contiguously). So these identifiers are **not guessed** —
+they are literally the name that was in Apple's original C source.
 
-Проблема: формально невозможно на 100% автоматически отличить "это имя
-функции" от "это имя поля структуры / параметра", которые по тем же причинам
-попадают в пул строк (например `region_id`, `addr`, `name` — это, судя по
-контексту, параметры логирующих макросов, а не функции). Поэтому в отчётах
-такие идентификаторы помечены честно:
+Caveat: it is not possible to automatically tell with 100% certainty whether
+a given identifier is "a function name" versus "a struct field / parameter
+name", since both end up in the same string pool for the same reasons (e.g.
+`region_id`, `addr`, `name` look, from context, like parameters of logging
+macros rather than functions). So the reports label these honestly:
 
-- **`identifier_func_or_field`** — snake_case с подчёркиванием; это основная
-  масса восстановленных имён, среди них *много* реальных имён функций
+- **`identifier_func_or_field`** — snake_case with an underscore; this is the
+  bulk of the recovered names, and *many* of them are genuine function names
   (`sart_assert_power_canary`, `dart_assert_prop_size`,
   `assert_ctrr_group_region_unlocked`, `hib_sptm_panic_func`,
-  `nested_panic_bad_dispatch_cmd`, `t8110dart_addr_to_page`, ...), но
-  попадаются и поля/параметры.
-- **`identifier_enum`** — ALL_CAPS константы (коды состояний, violation-коды,
-  команды диспетчера типа `VIOLATION_UAT_INVALID_VADDR`,
+  `nested_panic_bad_dispatch_cmd`, `t8110dart_addr_to_page`, ...), but some
+  are fields/parameters.
+- **`identifier_enum`** — ALL_CAPS constants (state codes, violation codes,
+  dispatcher commands such as `VIOLATION_UAT_INVALID_VADDR`,
   `SPTM_FUNCTIONID_OUTPUT_AREA`).
-- **`identifier_other`** — короткие идентификаторы без `_`, обычно
-  переменные/поля.
-- **`source_file`** — пути к исходникам (`sptm_hibentry.c`, `t8110dart.c`,
-  `dispatch.c`, ...) — сильный сигнал "добавлен/удалён целый модуль".
-  Изменчивый GUID временной директории XBS (`/Library/Caches/com.apple.xbs/…`)
-  вырезан, чтобы не шуметь в диффе на пустом месте.
-- **`assert_msg`** — буквальный текст Си-условия из assert/require. Это
-  фактически кусок исходного кода: если строка изменилась — значит изменилось
-  само условие проверки.
-- **`panic_or_fmt_msg`** / **`prose`** / **`version_marker`** — остальные
-  диагностические и версионные строки.
+- **`identifier_other`** — short identifiers with no `_`, usually
+  variables/fields.
+- **`source_file`** — paths to source files (`sptm_hibentry.c`,
+  `t8110dart.c`, `dispatch.c`, ...) — a strong signal that a whole
+  module was added/removed. The volatile XBS temp-directory GUID
+  (`/Library/Caches/com.apple.xbs/…`) is stripped out so it doesn't create
+  noise in the diff for no reason.
+- **`assert_msg`** — the literal text of the C condition inside
+  assert/require. This is effectively a fragment of the source code: if the
+  string changed, the check's condition itself changed.
+- **`panic_or_fmt_msg`** / **`prose`** / **`version_marker`** — the remaining
+  diagnostic and version strings.
 
-## Количественный дифф кода (`__text`) без символов
+## Quantitative code (`__text`) diff without symbols
 
-Дополнительно к строкам я сделал грубую, но честную количественную оценку
-того, *сколько кода реально поменялось* на уровне инструкций:
+On top of the strings, I also produced a rough but honest quantitative
+estimate of *how much code actually changed*, at the instruction level:
 
-1. Секция `__TEXT_EXEC,__text` дизассемблируется целиком (Capstone, ARM64,
-   с `skipdata` для устойчивости к данным/таблицам внутри кода).
-2. Код режется на псевдо-"функции" эвристически — по границам
-   return-инструкций (`ret`/`retaa`/`retab`). Это **не настоящая граница
-   функций** компилятора: там, где функция заканчивается хвостовым вызовом
-   (`b other_func`) без собственного `ret`, несколько реальных функций иногда
-   склеиваются в один блок (так произошло, например, с блоком, содержащим
-   точку входа `__start` — там нет `ret` до самого конца связки обработчиков
-   исключений). Считайте число "блоков" **приблизительным**, оно по порядку
-   величины совпадает с реальным числом функций (500+ в SPTM, 1500+ в TXM).
-3. Каждый блок хешируется по **последовательности мнемоник** (операнды —
-   регистры, непосредственные значения, адреса — отбрасываются). Это нужно,
-   чтобы функция, просто переехавшая по другому адресу из-за правок в другом
-   месте файла, не считалась "изменённой" только из-за смещения относительных
-   адресов (ADRP/BL) в её теле.
-4. Хеши блоков версии A и версии B сравниваются как мультимножества: общие —
-   "не изменились", оставшиеся в A — "удалены/изменились", оставшиеся в B —
-   "добавлены/изменились".
+1. The `__TEXT_EXEC,__text` section is disassembled in full (Capstone, ARM64,
+   with `skipdata` for robustness against data/jump tables embedded in the
+   code).
+2. The code is heuristically cut into pseudo-"functions" at return-instruction
+   boundaries (`ret`/`retaa`/`retab`). This is **not** the compiler's real
+   function boundary: where a function ends with a tail call (`b
+   other_func`) instead of its own `ret`, several real functions sometimes get
+   merged into one block (this happened, for example, with the block
+   containing the `__start` entry point — there is no `ret` until the very
+   end of a whole chain of exception handlers). Treat the "block" count as
+   **approximate** — it is in the right order of magnitude as the real
+   function count (500+ in SPTM, 1500+ in TXM).
+3. Each block is hashed on its **sequence of mnemonics** (operands — registers,
+   immediates, addresses — are dropped). This is needed so that a function
+   that simply moved to a different address because something else in the
+   file changed isn't flagged as "changed" purely because of a shifted
+   relative address (ADRP/BL) inside its body.
+4. Block hashes for version A and version B are compared as multisets: hashes
+   present in both are "unchanged"; hashes only in A are "removed/changed
+   away"; hashes only in B are "added/changed into".
 
-Ограничение этого метода: он **не различает** "функция добавлена" от
-"функция была и осталась, но изменилась хоть на одну инструкцию" — оба случая
-попадают в "removed+added" одновременно (старая версия блока исчезает,
-появляется новая). Для различения потребовалось бы сопоставление по
-управляющему графу (как в BinDiff/Diaphora) — такой анализ на 28 парах
-бинарников в рамках этой сессии не проводился.
+Limitation of this method: it **cannot distinguish** "a function was added"
+from "a function existed and still exists but changed by even a single
+instruction" — both cases show up as simultaneous removed+added (the old
+version of the block disappears, a new one appears). Telling these apart
+would need control-flow-graph-based matching (as in BinDiff/Diaphora) — that
+kind of analysis was not performed for 28 binary pairs in this session.
 
-Также обнаружен эффект: на шаге `24A5424a → 24A437` (SPTM) и особенно TXM
-(461 из 1516 блоков помечены "изменились" при **нуле** новых/удалённых строк
-assert и идентификаторов) видна масштабная перестройка кода при полном
-отсутствии видимых изменений логики — это похоже на **пересборку тем же
-исходным кодом другим проходом компилятора/линковщика** (другой порядок
-оптимизаций, другая раскладка PAC-инструкций), а не на реальную правку
-функциональности. Это явный кандидат на "шум пересборки", а не "дифф
-функциональности" — считайте число изменённых блоков в этом шаге верхней
-оценкой, а не числом реально правленных функций.
+An additional effect was observed: at the `24A5424a → 24A437` (SPTM) step,
+and especially TXM (461 of 1516 blocks flagged "changed" with **zero** new or
+removed assert/identifier strings), there is a large-scale code reshuffle
+with no visible change in logic. This looks like **the same source code
+rebuilt through a different compiler/linker pass** (different optimization
+ordering, different PAC instruction layout) rather than an actual feature
+change. This is a clear candidate for "rebuild noise" rather than
+"functional diff" — treat the changed-block count at this step as an upper
+bound, not as the number of actually edited functions.
 
-## Честные ограничения (что НЕ сделано)
+## Honest limitations (what was NOT done)
 
-- Не велась полная декомпиляция (IDA/Ghidra) и не стоится CFG-based
-  bindiff/diaphora matching — для двух бинарников (суммарно ~1.9 МБ кода) по
-  28 парам версий это реалистично только многонедельным ручным RE-проектом,
-  не разовой автоматической сессией.
-- "Имена функций" покрывают только ту часть кода, что содержит
-  assert/require/panic с `__FUNCTION__` — то есть заметную, но не все 100%
-  функций (по грубой оценке — заметное меньшинство от ~500–1500
-  эвристических блоков на бинарник).
-- Никакого байт-кода не выполнялось и не эмулировалось — весь анализ
-  статический, по содержимому файлов из присланного архива.
+- No full decompilation (IDA/Ghidra) was performed, and no CFG-based
+  bindiff/diaphora matching was built — for two binaries (~1.9 MB of code
+  combined) across 28 version pairs, that is realistically a multi-week
+  manual reverse-engineering project, not something a single automated
+  session can deliver.
+- "Function names" only cover the portion of the code that contains an
+  assert/require/panic with `__FUNCTION__` — a noticeable but not 100% share
+  of all functions (roughly a minority of the ~500–1500 heuristic blocks per
+  binary, by rough estimate).
+- No code was executed or emulated — the entire analysis is static, based
+  purely on the contents of the files in the supplied archive.
