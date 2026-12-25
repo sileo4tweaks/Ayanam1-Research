@@ -10,6 +10,10 @@ This project documents research, structural comparisons, and differences observe
 
 The primary goal is to maintain a structured record of changes across SPTM/TXM-related components, including extracted data, comparison reports, and supporting analysis tools.
 
+## Firmware Metadata Comparison
+
+The [SPTM firmware metadata report](reports/sptm-firmware-metadata/) compares Image4 container sizes and SHA-256 digests across selected iPhone 17 Pro Max, iPhone 18 Pro Max, and iPhone Duo builds. It also includes a same-build comparison with the iPhone 14 family.
+
 ## Repository Structure
 
 ```text
